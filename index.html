@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Автоматизация Chalbar</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+
+:root{
+--bg:#0b0c10;
+--bg-deep:#090a0f;
+--card:rgba(20,20,24,0.55);
+--text:#ececec;
+--soft:#a0a0a5;
+--gold:#c6a96b;
+--line:rgba(198,169,107,0.25);
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{
+background:
+radial-gradient(circle at 20% 20%, rgba(198,169,107,0.08), transparent 40%),
+radial-gradient(circle at 80% 70%, rgba(198,169,107,0.06), transparent 40%),
+linear-gradient(180deg,var(--bg) 0%,var(--bg-deep) 100%);
+color:var(--text);
+font-family:'Inter',sans-serif;
+line-height:1.75;
+overflow-x:hidden;
+}
+
+section{padding:140px 8%;position:relative;}
+.container{max-width:1200px;margin:auto;}
+h1,h2,h3{font-family:'Playfair Display',serif;font-weight:600;}
+h1{font-size:58px;line-height:1.2;}
+h2{font-size:36px;margin-bottom:30px;}
+.tag{color:var(--gold);font-size:12px;letter-spacing:2px;margin-bottom:18px;display:block;}
+
+.hero{
+height:100vh;
+display:flex;
+align-items:center;
+justify-content:center;
+text-align:center;
+}
+.hero h1{
+max-width:900px;
+animation:fadeHero 1.4s ease forwards;
+opacity:0;
+transform:translateY(40px);
+}
+@keyframes fadeHero{to{opacity:1;transform:translateY(0);}}
+
+.split{
+display:grid;
+grid-template-columns:1fr 420px;
+gap:100px;
+align-items:start;
+}
+
+.device{
+width:100%;
+height:720px;
+border-radius:46px;
+padding:18px;
+background:linear-gradient(160deg,#000,#12131a);
+box-shadow:
+0 60px 120px rgba(0,0,0,0.7),
+0 0 60px rgba(198,169,107,0.08);
+position:sticky;
+top:120px;
+transition:0.6s cubic-bezier(.19,1,.22,1);
+}
+
+.device.iphone{
+background:linear-gradient(160deg,#0f1118,#1c1f2c);
+box-shadow:
+0 80px 140px rgba(0,0,0,0.8),
+0 0 80px rgba(198,169,107,0.12);
+}
+
+.screen{
+width:100%;
+height:100%;
+background:rgba(25,25,30,0.85);
+backdrop-filter:blur(25px);
+border-radius:34px;
+padding:24px;
+overflow:hidden;
+position:relative;
+}
+
+.dynamic-island{
+position:absolute;
+top:10px;
+left:50%;
+transform:translateX(-50%);
+width:120px;
+height:30px;
+background:#000;
+border-radius:20px;
+z-index:5;
+}
+
+.status-bar{
+position:absolute;
+top:14px;
+left:20px;
+right:20px;
+display:flex;
+justify-content:space-between;
+font-size:12px;
+opacity:0.7;
+}
+
+.phone-view{
+position:absolute;
+inset:0;
+padding:60px 24px 24px 24px;
+opacity:0;
+transform:translateX(40px);
+transition:0.6s cubic-bezier(.19,1,.22,1);
+}
+
+.phone-view.active{
+opacity:1;
+transform:translateX(0);
+}
+
+.menu-item{
+display:flex;
+justify-content:space-between;
+margin-bottom:14px;
+padding-bottom:10px;
+border-bottom:1px solid rgba(255,255,255,0.06);
+}
+
+.gold{color:var(--gold);text-shadow:0 0 12px rgba(198,169,107,0.3);}
+
+.accordion{margin-top:30px;}
+.accordion-item{
+margin-bottom:18px;
+padding:24px 26px;
+border-radius:18px;
+background:var(--card);
+backdrop-filter:blur(20px);
+border:1px solid var(--line);
+transition:0.4s ease;
+cursor:pointer;
+}
+.accordion-item:hover{
+border:1px solid var(--gold);
+box-shadow:0 0 60px rgba(198,169,107,0.12);
+}
+
+.accordion-title{
+display:flex;
+justify-content:space-between;
+font-weight:500;
+font-size:15px;
+}
+
+.accordion-content{
+max-height:0;
+overflow:hidden;
+color:var(--soft);
+transition:0.6s ease;
+padding-top:12px;
+font-size:14px;
+opacity:0;
+}
+
+.accordion-item.active .accordion-content{
+max-height:1200px;
+opacity:1;
+}
+
+.fade-up{
+opacity:0;
+transform:translateY(40px);
+transition:1.2s cubic-bezier(.19,1,.22,1);
+}
+.fade-up.visible{opacity:1;transform:translateY(0);}
+
+.price-box{
+margin-top:40px;
+padding:40px;
+border-radius:22px;
+background:var(--card);
+backdrop-filter:blur(20px);
+border:1px solid var(--line);
+transition:0.4s ease;
+}
+.price-box:hover{
+border:1px solid var(--gold);
+box-shadow:0 0 80px rgba(198,169,107,0.15);
+transform:translateY(-6px);
+}
+
+.gold-btn{
+background:var(--gold);
+color:#000;
+padding:14px;
+border-radius:14px;
+text-align:center;
+font-weight:600;
+margin-top:20px;
+transition:0.4s ease;
+}
+.gold-btn:hover{
+transform:scale(1.04);
+box-shadow:0 10px 40px rgba(198,169,107,0.4);
+}
+
+@media(max-width:1000px){
+.split{grid-template-columns:1fr}
+.device{margin:auto;position:relative}
+.hero h1{font-size:36px}
+}
+
+</style>
+</head>
+<body>
+
+<section class="hero">
+<h1>Автоматизация заказов навынос для <span class="gold">Chalbar</span></h1>
+</section>
+
+<!-- ======================= VARIANT 1 ======================= -->
+
+<section>
+<div class="container split fade-up">
+
+<div>
+<span class="tag">ВАРИАНТ 1</span>
+<h2>Telegram Mini App</h2>
+<!-- ваш accordion остаётся без изменений -->
+</div>
+
+<div class="device">
+<div class="screen">
+
+<div class="phone-view active">
+<h3 class="gold">Каталог</h3><br>
+<div class="menu-item"><span>Хачапури</span><span>590 ₽</span></div>
+<div class="menu-item"><span>Шашлык</span><span>890 ₽</span></div>
+<div class="menu-item"><span>Хинкали</span><span>120 ₽</span></div>
+</div>
+
+<div class="phone-view">
+<h3 class="gold">Корзина</h3><br>
+<p>3 позиции</p>
+<p>Самовывоз: 18:30</p>
+<div class="gold-btn">Оплатить 1480 ₽</div>
+</div>
+
+<div class="phone-view">
+<h3 class="gold">Статус заказа</h3><br>
+<p>Ваш заказ готов ✅</p>
+<p>Филиал: Центр</p>
+</div>
+
+</div>
+</div>
+
+</div>
+</section>
+
+<!-- ======================= VARIANT 2 ======================= -->
+
+<section>
+<div class="container split fade-up">
+
+<div>
+<span class="tag">ВАРИАНТ 2</span>
+<h2>Мобильное приложение Chalbar</h2>
+</div>
+
+<div class="device iphone">
+<div class="screen">
+
+<div class="dynamic-island"></div>
+
+<div class="status-bar">
+<span>15:27</span>
+<span>📶 🔋</span>
+</div>
+
+<div style="margin-top:60px;">
+<h3 class="gold">Добро пожаловать</h3><br>
+<p>Баланс: <span class="gold">120 бонусов</span></p>
+<p>Персональная скидка: -15%</p>
+
+<div style="margin-top:20px;padding:18px;border-radius:18px;
+background:linear-gradient(145deg,rgba(255,255,255,0.05),rgba(255,255,255,0.02));
+backdrop-filter:blur(30px);">
+Любимое блюдо: Шашлык
+</div>
+
+<div class="gold-btn">Сделать заказ</div>
+</div>
+
+</div>
+</div>
+
+</div>
+</section>
+
+<script>
+
+const faders=document.querySelectorAll(".fade-up");
+const observer=new IntersectionObserver(entries=>{
+entries.forEach(entry=>{
+if(entry.isIntersecting){
+entry.target.classList.add("visible");
+}
+});
+});
+faders.forEach(el=>observer.observe(el));
+
+document.querySelectorAll(".accordion-item").forEach(item=>{
+item.addEventListener("click",()=>{
+item.classList.toggle("active");
+});
+});
+
+/* ===== Динамическая смена экранов ===== */
+
+const views=document.querySelectorAll(".phone-view");
+let current=0;
+
+setInterval(()=>{
+views[current].classList.remove("active");
+current=(current+1)%views.length;
+views[current].classList.add("active");
+},3500);
+
+</script>
+
+</body>
+</html>
